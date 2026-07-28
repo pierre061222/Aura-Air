@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Air — Rendu final complet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #79C2C2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 24px 90px;
+  }
+  .brand-row {
+    width: 100%;
+    max-width: 1060px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+  .brand-mark {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.18);
+  }
+  .brand-mark span {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: #2563EB;
+    color: #fff; font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-row .name { font-size: 20px; font-weight: 700; color: #0F172A; letter-spacing: -0.01em; }
+  .brand-sub { width:100%; max-width:1060px; color:#0F172A; opacity:0.7; font-size:13px; font-weight:600; margin-bottom: 30px; }
+  .group-title {
+    width: 100%; max-width: 1060px;
+    color: #0F172A; font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; opacity: 0.65;
+    margin: 44px 0 22px;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 1060px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .phone {
+    width: 280px;
+    background: #fff;
+    border-radius: 42px;
+    border: 8px solid #0F172A;
+    overflow: hidden;
+    box-shadow: 0 40px 70px -20px rgba(15,23,42,0.45);
+    position: relative;
+  }
+
+  .phone-header {
+    position: relative;
+    background: #0F172A;
+    padding: 14px 20px 18px;
+    overflow: hidden;
+  }
+  .dotmap {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.28) 1px, transparent 1.6px);
+    background-size: 9px 9px;
+    -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 30%, black 55%, transparent 95%);
+            mask-image: radial-gradient(ellipse 100% 100% at 50% 30%, black 55%, transparent 95%);
+  }
+  .status-row {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #fff; font-size: 12px; font-weight: 600; margin-bottom: 10px;
+  }
+  .status-row .icons { display: flex; gap: 6px; align-items: center; font-size: 11px; }
+  .nav-row {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 16px;
+  }
+  .nav-row i { position: absolute; left: 0; font-size: 16px; color: #fff; }
+
+  .hero-title {
+    position: relative; z-index: 2;
+    color: #fff; font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
+    margin-top: 4px;
+  }
+  .hero-plane {
+    position: absolute; right: 14px; top: 50px; z-index: 2;
+    color: #fff; font-size: 42px; opacity: 0.95; transform: rotate(18deg);
+  }
+
+  .route-row {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 4px;
+  }
+  .route-pt { text-align: center; color: #fff; }
+  .route-pt .code { font-size: 15px; font-weight: 700; }
+  .route-pt .city { font-size: 10px; color: #B9C3D6; margin-top: 1px; }
+  .route-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; margin: 0 8px; }
+  .route-line { width: 100%; height: 0; border-top: 1.5px dashed rgba(255,255,255,0.55); position: relative; }
+  .route-line i { position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(90deg); color: #fff; font-size: 13px; background: #0F172A; padding: 0 3px; }
+
+  .phone-body { padding: 20px 18px 24px; background: #F8FAFC; min-height: 460px; }
+
+  .segctrl { display: flex; background: #E2E8F0; border-radius: 12px; padding: 3px; margin-bottom: 16px; }
+  .segctrl div { flex: 1; text-align: center; padding: 9px 0; border-radius: 9px; font-size: 13px; font-weight: 600; color: #64748B; }
+  .segctrl .active { background: #fff; color: #0F172A; box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+  .field-label { font-size: 10px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 5px; }
+  .field-label.first { margin-top: 0; }
+  .field { display: flex; align-items: center; gap: 10px; background: #F1F5F9; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; color: #0F172A; }
+  .field i { color: #2563EB; font-size: 13px; }
+  .field-pair { display: flex; gap: 10px; }
+  .field-pair .field { flex: 1; }
+
+  .btn-primary { margin-top: 18px; width: 100%; padding: 14px 0; text-align: center; background: #2563EB; color: #fff; font-weight: 700; font-size: 14px; border-radius: 14px; box-shadow: 0 10px 20px -8px rgba(37,99,235,0.55); }
+  .btn-ghost { margin-top: 10px; width: 100%; padding: 12px 0; text-align: center; background: #fff; color: #0F172A; font-weight: 700; font-size: 13px; border-radius: 14px; border: 1px solid #E2E8F0; }
+
+  .pill-row { display: flex; gap: 8px; margin-bottom: 14px; }
+  .pill { display: flex; align-items: center; gap: 6px; background: #E6F1FB; color: #0C447C; font-size: 12px; font-weight: 600; padding: 8px 12px; border-radius: 20px; }
+  .flights-count { font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+
+  .flight-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .flight-card .badge { display: inline-block; font-size: 9px; font-weight: 700; color: #0C447C; background: #E6F1FB; padding: 3px 8px; border-radius: 20px; margin-bottom: 6px; }
+  .flight-card .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .flight-card .time { font-size: 15px; font-weight: 700; color: #0F172A; }
+  .flight-card .cities { font-size: 11px; color: #64748B; margin-top: 1px; }
+  .flight-card .price { font-size: 16px; font-weight: 800; color: #2563EB; text-align: right; }
+  .flight-card .sub { font-size: 9px; color: #94A3B8; text-align: right; }
+  .flight-card .bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #F1F5F9; margin-top: 10px; padding-top: 10px; }
+  .flight-card .bottom .tag { font-size: 10px; color: #64748B; }
+  .flight-card .choose { background: #0F172A; color: #fff; font-size: 11px; font-weight: 700; padding: 7px 14px; border-radius: 9px; }
+
+  .ticket { background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden; }
+  .ticket-top { padding: 16px; }
+  .ticket-date-row { display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; font-weight: 600; margin-bottom: 10px; }
+  .ticket-route { display: flex; align-items: center; justify-content: space-between; }
+  .ticket-route .code { font-size: 19px; font-weight: 800; color: #0F172A; }
+  .ticket-route .city { font-size: 10px; color: #64748B; }
+  .ticket-mid { text-align: center; }
+  .ticket-mid .dur { font-size: 9px; color: #2563EB; font-weight: 700; }
+  .plane-plate { background: #0F172A; border-radius: 14px; margin: 4px 16px 0; height: 96px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .plane-plate i { font-size: 40px; }
+  .airline-lockup { text-align: center; font-size: 12px; font-weight: 800; color: #fff; letter-spacing: 0.06em; margin-top: -2px; padding-bottom: 10px; }
+  .ticket-grid { background: #0F172A; padding: 16px; display: grid; grid-template-columns: repeat(3,1fr); row-gap: 14px; }
+  .ticket-grid .lbl { font-size: 9px; color: #93A3C0; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 700; }
+  .ticket-grid .val { font-size: 13px; color: #fff; font-weight: 700; margin-top: 2px; }
+  .barcode { height: 42px; margin: 16px; background-image: repeating-linear-gradient(90deg, #0F172A 0 2px, transparent 2px 3px, #0F172A 3px 5px, transparent 5px 9px); }
+
+  .caption { text-align: center; color: #fff; font-weight: 700; font-size: 14px; margin-top: 16px; letter-spacing: 0.01em; }
+
+  /* loading screen */
+  .loading-screen {
+    position: relative;
+    background: #0F172A;
+    height: 588px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .loading-screen .status-row { position: absolute; top: 14px; left: 20px; right: 20px; margin: 0; }
+  .load-logo { width: 68px; height: 68px; border-radius: 20px; background: #2563EB; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 30px; position: relative; z-index: 2; }
+  .load-name { color: #fff; font-size: 20px; font-weight: 700; margin-top: 16px; position: relative; z-index: 2; letter-spacing: -0.01em; }
+  .load-tagline { color: #93A3C0; font-size: 12px; margin-top: 4px; position: relative; z-index: 2; }
+  .load-bar-track { width: 140px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.15); margin-top: 34px; position: relative; z-index: 2; overflow: hidden; }
+  .load-bar-fill { width: 65%; height: 100%; border-radius: 4px; background: #2563EB; }
+
+  /* login */
+  .login-header { position: relative; background: #0F172A; padding: 20px 22px 30px; overflow: hidden; }
+  .login-header .load-logo { width: 46px; height: 46px; border-radius: 14px; font-size: 20px; margin: 6px 0 14px; }
+  .login-title { position: relative; z-index: 2; color: #fff; font-size: 21px; font-weight: 700; }
+  .login-sub { position: relative; z-index: 2; color: #93A3C0; font-size: 12px; margin-top: 4px; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 4px; }
+  .link-muted { font-size: 11px; color: #2563EB; font-weight: 600; }
+  .divider-row { display: flex; align-items: center; gap: 10px; margin: 18px 0; }
+  .divider-row .line { flex: 1; height: 1px; background: #E2E8F0; }
+  .divider-row span { font-size: 11px; color: #94A3B8; font-weight: 600; }
+  .social-row { display: flex; gap: 10px; }
+  .social-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 0; border-radius: 12px; border: 1px solid #E2E8F0; font-size: 12px; font-weight: 700; color: #0F172A; background: #fff; }
+  .footer-note { text-align: center; font-size: 12px; color: #64748B; margin-top: 20px; }
+  .footer-note b { color: #2563EB; }
+
+  /* menu / home dashboard */
+  .menu-header { position: relative; background: #0F172A; padding: 14px 20px 20px; overflow: hidden; }
+  .greet-row { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .greet-badge { display: inline-block; font-size: 9px; font-weight: 700; color: #93C5FD; background: rgba(37,99,235,0.25); padding: 3px 9px; border-radius: 20px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .greet-name { color: #fff; font-size: 19px; font-weight: 700; }
+  .avatar-btn { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
+
+  .mini-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+  .mini-card .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .mini-card .flight-tag { font-size: 10px; font-weight: 700; background: #F1F5F9; color: #0F172A; padding: 3px 8px; border-radius: 8px; }
+  .mini-card .status-ok { font-size: 10px; font-weight: 700; color: #085041; background: #E1F5EE; padding: 3px 8px; border-radius: 20px; }
+  .mini-card .grid3 { display: grid; grid-template-columns: repeat(3,1fr); background: #F8FAFC; border-radius: 10px; padding: 8px; text-align: center; margin: 10px 0 12px; }
+  .mini-card .grid3 .lbl { font-size: 8px; color: #94A3B8; text-transform: uppercase; font-weight: 700; }
+  .mini-card .grid3 .val { font-size: 12px; color: #0F172A; font-weight: 700; margin-top: 2px; }
+
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+  .quick-tile { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px; }
+  .quick-tile i { width: 30px; height: 30px; border-radius: 9px; background: #F1F5F9; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 13px; margin-bottom: 8px; }
+  .quick-tile .t { font-size: 12px; font-weight: 700; color: #0F172A; }
+  .quick-tile .s { font-size: 10px; color: #94A3B8; margin-top: 1px; }
+
+  .bottom-nav { display: flex; justify-content: space-around; border-top: 1px solid #E2E8F0; padding-top: 12px; margin-top: 16px; }
+  .bottom-nav div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; font-weight: 600; color: #94A3B8; }
+  .bottom-nav div i { font-size: 15px; }
+  .bottom-nav .active { color: #2563EB; }
+
+  /* class selector cards (point 2 des recommandations) */
+  .class-grid { display:flex; flex-direction:column; gap:8px; margin-top:5px; }
+  .class-card { display:flex; align-items:center; justify-content:space-between; border:1.5px solid #E2E8F0; border-radius:12px; padding:11px 13px; background:#fff; }
+  .class-card.active { border-color:#2563EB; background:#EFF4FE; }
+  .class-card .l { display:flex; align-items:center; gap:10px; }
+  .class-card .radio { width:16px; height:16px; border-radius:50%; border:1.5px solid #CBD5E1; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .class-card.active .radio { border-color:#2563EB; }
+  .class-card.active .radio::after { content:''; width:8px; height:8px; border-radius:50%; background:#2563EB; }
+  .class-card .name { font-size:13px; font-weight:700; color:#0F172A; }
+  .class-card .desc { font-size:9px; color:#94A3B8; margin-top:1px; }
+  .class-card .surcharge { font-size:11px; font-weight:700; color:#64748B; }
+  .class-card.active .surcharge { color:#2563EB; }
+
+  /* ===== SIEGES (seat map) ===== */
+  .seat-summary { display:flex; justify-content:space-between; align-items:center; position:relative; z-index:2; margin-top:2px; }
+  .seat-summary .route { color:#fff; font-size:13px; font-weight:700; }
+  .seat-summary .route .muted { color:#93A3C0; font-weight:500; }
+  .seat-summary .class-tag { font-size:9px; font-weight:700; color:#93C5FD; background:rgba(37,99,235,0.25); padding:3px 9px; border-radius:20px; text-transform:uppercase; letter-spacing:0.04em; }
+
+  .legend { display:flex; gap:14px; margin-bottom:14px; flex-wrap:wrap; }
+  .legend .item { display:flex; align-items:center; gap:5px; font-size:9px; font-weight:700; color:#64748B; }
+  .legend .dot { width:11px; height:11px; border-radius:4px; }
+  .legend .dot.avail { background:#E2E8F0; border:1px solid #CBD5E1; }
+  .legend .dot.selected { background:#2563EB; }
+  .legend .dot.taken { background:#94A3B8; }
+  .legend .dot.premium { background:#FDE68A; border:1px solid #F5C445; }
+
+  .cabin-label { text-align:center; font-size:9px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:0.08em; margin: 12px 0 8px; }
+  .seat-grid { display:flex; flex-direction:column; gap:6px; align-items:center; }
+  .seat-row { display:flex; gap:6px; align-items:center; }
+  .seat-row .gap { width:14px; }
+  .seat {
+    width:26px; height:26px; border-radius:7px; background:#E2E8F0; border:1px solid #CBD5E1;
+    display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:700; color:#64748B;
+  }
+  .seat.premium { background:#FDE68A; border-color:#F5C445; color:#7A5B00; }
+  .seat.taken { background:#94A3B8; border-color:#94A3B8; color:#fff; }
+  .seat.selected { background:#2563EB; border-color:#2563EB; color:#fff; box-shadow:0 0 0 3px rgba(37,99,235,0.22); }
+  .row-num { width:14px; text-align:center; font-size:8px; font-weight:700; color:#CBD5E1; }
+
+  .seat-footer { display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid #E2E8F0; border-radius:14px; padding:12px 14px; margin-top:16px; }
+  .seat-footer .info .lbl { font-size:9px; color:#94A3B8; font-weight:700; text-transform:uppercase; }
+  .seat-footer .info .val { font-size:15px; color:#0F172A; font-weight:800; margin-top:1px; }
+  .seat-footer .price { font-size:15px; color:#2563EB; font-weight:800; }
+
+  /* ===== BAGAGES ===== */
+  .bag-hero-title { position:relative; z-index:2; color:#fff; font-size:19px; font-weight:700; margin-top:2px; }
+  .bag-hero-sub { position:relative; z-index:2; color:#93A3C0; font-size:11px; margin-top:3px; }
+  .bag-plane { position:absolute; right:14px; top:44px; z-index:2; color:#fff; font-size:36px; opacity:0.9; }
+
+  .bag-card { background:#fff; border:1px solid #E2E8F0; border-radius:16px; padding:14px; margin-bottom:14px; }
+  .bag-card .top-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .bag-card .tag-id { font-size:10px; font-weight:700; background:#F1F5F9; color:#0F172A; padding:3px 8px; border-radius:8px; }
+  .bag-card .status-ok { font-size:10px; font-weight:700; color:#085041; background:#E1F5EE; padding:3px 8px; border-radius:20px; }
+  .bag-card .weight-row { display:flex; align-items:center; gap:8px; font-size:11px; color:#64748B; font-weight:600; }
+
+  .timeline { margin-top: 4px; }
+  .tl-item { display:flex; gap:12px; position:relative; }
+  .tl-item .tl-marker-col { display:flex; flex-direction:column; align-items:center; }
+  .tl-dot { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; flex-shrink:0; }
+  .tl-dot.done { background:#2563EB; color:#fff; }
+  .tl-dot.current { background:#fff; border:2px solid #2563EB; color:#2563EB; }
+  .tl-dot.pending { background:#E2E8F0; color:#94A3B8; }
+  .tl-line { width:2px; flex:1; background:#E2E8F0; margin: 2px 0; min-height:26px; }
+  .tl-line.done { background:#2563EB; }
+  .tl-content { padding-bottom:22px; }
+  .tl-content .t { font-size:12px; font-weight:700; color:#0F172A; }
+  .tl-content .s { font-size:10px; color:#94A3B8; margin-top:2px; }
+  .tl-content .time { font-size:9px; color:#2563EB; font-weight:700; margin-top:2px; }
+
+  .notif-row { display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid #E2E8F0; border-radius:14px; padding:12px 14px; margin-top:4px; }
+  .notif-row .l { display:flex; align-items:center; gap:10px; }
+  .notif-row .l i { color:#2563EB; font-size:14px; width:18px; text-align:center; }
+  .notif-row .l .t { font-size:12px; font-weight:700; color:#0F172A; }
+  .notif-row .l .s { font-size:9px; color:#94A3B8; }
+  .toggle { width:34px; height:19px; border-radius:20px; background:#2563EB; position:relative; }
+  .toggle::after { content:''; position:absolute; width:15px; height:15px; border-radius:50%; background:#fff; top:2px; right:2px; }
+
+  /* ===== COMPTE ===== */
+  .acc-header { position:relative; background:#0F172A; padding:14px 20px 34px; overflow:hidden; }
+  .acc-top-row { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; margin-top:2px; }
+  .acc-top-row .ttl { color:#fff; font-size:15px; font-weight:700; }
+  .acc-top-row i.settings { color:#93A3C0; font-size:15px; }
+  .acc-profile { position:relative; z-index:2; display:flex; align-items:center; gap:12px; margin-top:16px; }
+  .acc-avatar { width:52px; height:52px; border-radius:16px; background:rgba(37,99,235,0.25); display:flex; align-items:center; justify-content:center; color:#93C5FD; font-size:18px; font-weight:800; border: 1px solid rgba(255,255,255,0.15); }
+  .acc-profile .nm { color:#fff; font-size:16px; font-weight:700; }
+  .acc-profile .em { color:#93A3C0; font-size:11px; margin-top:2px; }
+
+  .loyalty-card { background:#fff; border-radius:16px; padding:14px; margin:-24px 18px 18px; position:relative; z-index:3; box-shadow: 0 12px 24px -10px rgba(15,23,42,0.25); border:1px solid #E2E8F0; }
+  .loyalty-card .top-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .loyalty-card .tier { font-size:10px; font-weight:700; color:#0C447C; background:#E6F1FB; padding:3px 9px; border-radius:20px; text-transform:uppercase; letter-spacing:0.03em; }
+  .loyalty-card .miles-val { font-size:20px; font-weight:800; color:#0F172A; }
+  .loyalty-card .miles-lbl { font-size:9px; color:#94A3B8; font-weight:700; text-transform:uppercase; margin-top:1px; }
+  .loyalty-bar-track { width:100%; height:6px; border-radius:6px; background:#F1F5F9; margin-top:10px; overflow:hidden; }
+  .loyalty-bar-fill { width:62%; height:100%; background:#2563EB; border-radius:6px; }
+  .loyalty-card .next { font-size:9px; color:#94A3B8; margin-top:6px; }
+
+  .acc-body { padding: 0 18px 24px; background:#F8FAFC; }
+  .acc-section-lbl { font-size:10px; font-weight:700; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em; margin: 14px 0 8px; }
+  .acc-list { background:#fff; border:1px solid #E2E8F0; border-radius:14px; overflow:hidden; }
+  .acc-list-item { display:flex; align-items:center; gap:12px; padding:12px 14px; border-bottom:1px solid #F1F5F9; }
+  .acc-list-item:last-child { border-bottom:none; }
+  .acc-list-item i.ic { width:30px; height:30px; border-radius:9px; background:#F1F5F9; color:#2563EB; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .acc-list-item .txt { flex:1; }
+  .acc-list-item .t { font-size:12px; font-weight:700; color:#0F172A; }
+  .acc-list-item .s { font-size:10px; color:#94A3B8; margin-top:1px; }
+  .acc-list-item i.chev { color:#CBD5E1; font-size:12px; }
+</style>
+</head>
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+
+/* ===================================
+   1. ANIMATION ECRAN DE CHARGEMENT
+=================================== */
+
+const progressBar = document.querySelector(".load-bar-fill");
+
+if(progressBar){
+
+    let progress = 0;
+
+    const loading = setInterval(()=>{
+
+        progress += 5;
+        progressBar.style.width = progress + "%";
+
+        if(progress >= 100){
+            clearInterval(loading);
+        }
+
+    },100);
+
+}
+
+
+
+/* ===================================
+   2. AFFICHER / CACHER MOT DE PASSE
+=================================== */
+
+
+document.querySelectorAll(".field").forEach(field=>{
+
+    if(field.textContent.includes("••")){
+
+
+        field.style.cursor="pointer";
+
+
+        field.addEventListener("click",()=>{
+
+
+            if(field.classList.contains("show-password")){
+
+
+                field.innerHTML =
+                '<i class="fa-solid fa-lock"></i>••••••••••';
+
+
+                field.classList.remove("show-password");
+
+
+            }else{
+
+
+                field.innerHTML =
+                '<i class="fa-solid fa-lock-open"></i>motdepasse123';
+
+
+                field.classList.add("show-password");
+
+
+            }
+
+
+        });
+
+
+    }
+
+});
+
+
+
+/* ===================================
+   3. BOUTON CONNEXION
+=================================== */
+
+
+document.querySelectorAll(".btn-primary")
+.forEach(button=>{
+
+
+if(button.textContent.includes("Se connecter")){
+
+
+button.addEventListener("click",()=>{
+
+
+button.innerHTML =
+'<i class="fa-solid fa-spinner fa-spin"></i> Connexion...';
+
+
+setTimeout(()=>{
+
+
+button.innerHTML="Connecté ✓";
+
+
+button.style.background="#16A34A";
+
+
+},1500);
+
+
+
+});
+
+
+}
+
+
+
+});
+
+
+
+/* ===================================
+   4. TYPE DE VOL
+=================================== */
+
+
+const travelButtons =
+document.querySelectorAll(".segctrl div");
+
+
+travelButtons.forEach(btn=>{
+
+
+btn.addEventListener("click",()=>{
+
+
+travelButtons.forEach(b=>
+b.classList.remove("active")
+);
+
+
+btn.classList.add("active");
+
+
+});
+
+
+});
+
+
+
+/* ===================================
+   5. SELECTION CLASSE VOYAGE
+=================================== */
+
+
+const classes =
+document.querySelectorAll(".class-card");
+
+
+classes.forEach(card=>{
+
+
+card.addEventListener("click",()=>{
+
+
+classes.forEach(c=>
+c.classList.remove("active")
+);
+
+
+card.classList.add("active");
+
+
+});
+
+
+});
+
+
+
+/* ===================================
+   6. RECHERCHE DE VOL
+=================================== */
+
+
+document.querySelectorAll(".btn-primary")
+.forEach(button=>{
+
+
+if(button.textContent.includes("Rechercher")){
+
+
+button.addEventListener("click",()=>{
+
+
+button.innerHTML =
+'<i class="fa-solid fa-spinner fa-spin"></i> Recherche';
+
+
+setTimeout(()=>{
+
+
+button.innerHTML=
+"3 vols trouvés ✓";
+
+
+},1200);
+
+
+
+});
+
+
+}
+
+
+
+});
+
+
+
+
+/* ===================================
+   7. CHOIX DU VOL
+=================================== */
+
+
+document.querySelectorAll(".choose")
+.forEach(button=>{
+
+
+button.addEventListener("click",()=>{
+
+
+button.innerHTML="Sélectionné ✓";
+
+
+button.style.background="#16A34A";
+
+
+});
+
+});
+
+
+
+
+/* ===================================
+   8. PLAN DES SIEGES
+=================================== */
+
+
+let currentSeat=null;
+
+
+document.querySelectorAll(".seat")
+.forEach(seat=>{
+
+
+seat.addEventListener("click",()=>{
+
+
+// empêcher les sièges occupés
+
+if(seat.classList.contains("taken"))
+return;
+
+
+
+if(currentSeat){
+
+currentSeat.classList.remove("selected");
+
+}
+
+
+
+seat.classList.add("selected");
+
+
+currentSeat=seat;
+
+
+
+const seatNumber =
+document.querySelector(".seat-footer .val");
+
+
+
+if(seatNumber){
+
+seatNumber.textContent =
+"14"+seat.textContent;
+
+}
+
+
+
+});
+
+
+});
+
+
+
+
+/* ===================================
+   9. BOUTON CONFIRMATION SIEGE
+=================================== */
+
+
+document.querySelectorAll(".btn-primary")
+.forEach(button=>{
+
+
+if(button.textContent.includes("Confirmer")){
+
+
+button.addEventListener("click",()=>{
+
+
+alert(
+"Siège confirmé ✅\nVotre réservation est mise à jour."
+);
+
+
+
+});
+
+
+}
+
+
+});
+
+
+
+
+/* ===================================
+   10. NOTIFICATION BAGAGES
+=================================== */
+
+
+const toggle =
+document.querySelector(".toggle");
+
+
+if(toggle){
+
+
+toggle.addEventListener("click",()=>{
+
+
+toggle.classList.toggle("disabled");
+
+
+
+if(toggle.classList.contains("disabled")){
+
+
+toggle.style.background="#94A3B8";
+
+
+}else{
+
+
+toggle.style.background="#2563EB";
+
+
+}
+
+
+
+});
+
+
+}
+
+
+
+
+
+/* ===================================
+   11. MENU BAS MOBILE
+=================================== */
+
+
+document.querySelectorAll(".bottom-nav div")
+.forEach(item=>{
+
+
+item.addEventListener("click",()=>{
+
+
+const parent =
+item.parentElement;
+
+
+
+parent.querySelectorAll("div")
+.forEach(i=>
+i.classList.remove("active")
+);
+
+
+
+item.classList.add("active");
+
+
+
+});
+
+
+});
+
+
+
+
+
+/* ===================================
+   12. ANIMATION DES CARTES
+=================================== */
+
+
+document.querySelectorAll(
+".flight-card,.quick-tile,.acc-list-item"
+)
+.forEach(card=>{
+
+
+card.addEventListener("mouseenter",()=>{
+
+
+card.style.transform="translateY(-5px)";
+
+
+});
+
+
+card.addEventListener("mouseleave",()=>{
+
+
+card.style.transform="translateY(0)";
+
+
+});
+
+
+});
+
+
+
+});
+
+</script>
+<body>
+
+  <div class="brand-row">
+    <div class="brand-mark"><span>A</span></div>
+    <div class="name">Aura Air</div>
+  </div>
+  <div class="brand-sub">Rendu final — parcours complet</div>
+
+  <div class="group-title">1 · Ouverture de l'application</div>
+  <div class="stage">
+
+    <div>
+      <div class="phone">
+        <div class="loading-screen">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <div class="load-logo">A</div>
+          <div class="load-name">Aura Air</div>
+          <div class="load-tagline">Préparation de votre voyage…</div>
+          <div class="load-bar-track"><div class="load-bar-fill"></div></div>
+        </div>
+      </div>
+      <div class="caption">Chargement</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="login-header">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <div class="load-logo">A</div>
+          <div class="login-title">Bienvenue</div>
+          <div class="login-sub">Connectez-vous à votre compte Aura Air</div>
+        </div>
+        <div class="phone-body">
+          <div class="field-label first">Adresse e-mail</div>
+          <div class="field"><i class="fa-regular fa-envelope"></i>marc.dupont@mail.com</div>
+          <div class="row-between"><div class="field-label" style="margin:0;">Mot de passe</div><span class="link-muted">Oublié ?</span></div>
+          <div class="field"><i class="fa-solid fa-lock"></i>••••••••••</div>
+          <div class="btn-primary">Se connecter</div>
+          <div class="divider-row"><div class="line"></div><span>ou continuer avec</span><div class="line"></div></div>
+          <div class="social-row">
+            <div class="social-btn"><i class="fa-brands fa-apple"></i>Apple</div>
+            <div class="social-btn"><i class="fa-brands fa-google"></i>Google</div>
+          </div>
+          <div class="footer-note">Pas encore de compte ? <b>Créer un compte</b></div>
+        </div>
+      </div>
+      <div class="caption">Connexion</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="menu-header">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <div class="greet-row">
+            <div><div class="greet-badge">Passager Business</div><div class="greet-name">Bonjour, Marc</div></div>
+            <div class="avatar-btn"><i class="fa-regular fa-user"></i></div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="mini-card">
+            <div class="top-row"><span class="flight-tag">VOL AF274</span><span class="status-ok">À l'heure</span></div>
+            <div class="ticket-route">
+              <div><div class="code" style="color:#0F172A;font-size:16px;font-weight:800;">CDG</div><div class="city">Paris · 10:20</div></div>
+              <div class="ticket-mid"><div class="dur">11h50 · Direct</div></div>
+              <div style="text-align:right;"><div class="code" style="color:#0F172A;font-size:16px;font-weight:800;">NRT</div><div class="city">Tokyo · 09:15</div></div>
+            </div>
+            <div class="grid3">
+              <div><div class="lbl">Terminal</div><div class="val">2E</div></div>
+              <div><div class="lbl">Porte</div><div class="val" style="color:#2563EB;">K43</div></div>
+              <div><div class="lbl">Siège</div><div class="val">14A</div></div>
+            </div>
+            <div class="btn-primary" style="margin-top:0;"><i class="fa-solid fa-qrcode" style="margin-right:8px;"></i>Carte d'embarquement</div>
+          </div>
+
+          <div class="quick-grid">
+            <div class="quick-tile"><i class="fa-solid fa-chair"></i><div class="t">Sièges</div><div class="s">Plan cabine 2D</div></div>
+            <div class="quick-tile"><i class="fa-solid fa-suitcase-rolling"></i><div class="t">Bagages</div><div class="s">Suivi RFID</div></div>
+          </div>
+
+          <div class="bottom-nav">
+            <div class="active"><i class="fa-solid fa-house"></i>Accueil</div>
+            <div><i class="fa-solid fa-magnifying-glass"></i>Recherche</div>
+            <div><i class="fa-solid fa-ticket"></i>Mes voyages</div>
+            <div><i class="fa-solid fa-suitcase-rolling"></i>Bagages</div>
+            <div><i class="fa-regular fa-user"></i>Compte</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Accueil</div>
+    </div>
+
+  </div>
+
+  <div class="group-title">2 · Recherche et réservation</div>
+  <div class="stage">
+
+    <div>
+      <div class="phone">
+        <div class="phone-header" style="padding-bottom:26px;">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <i class="fa-solid fa-plane-departure hero-plane"></i>
+          <div class="hero-title">Réservez<br>votre vol</div>
+        </div>
+        <div class="phone-body">
+          <div class="segctrl"><div class="active">Aller-retour</div><div>Aller simple</div></div>
+          <div class="field-label first">Départ</div>
+          <div class="field"><i class="fa-solid fa-plane-departure"></i>Paris (CDG)</div>
+          <div class="field-label">Arrivée</div>
+          <div class="field"><i class="fa-solid fa-plane-arrival"></i>Tokyo (NRT)</div>
+          <div class="field-pair">
+            <div><div class="field-label">Aller</div><div class="field"><i class="fa-regular fa-calendar"></i>12 Oct.</div></div>
+            <div><div class="field-label">Retour</div><div class="field"><i class="fa-regular fa-calendar"></i>19 Oct.</div></div>
+          </div>
+          <div class="field-label">Passagers</div>
+          <div class="field"><i class="fa-regular fa-user"></i>1 Adulte</div>
+
+          <div class="field-label">Classe de voyage</div>
+          <div class="class-grid">
+            <div class="class-card">
+              <div class="l"><div class="radio"></div><div><div class="name">Économique</div><div class="desc">Bagage 23kg inclus</div></div></div>
+              <div class="surcharge">Inclus</div>
+            </div>
+            <div class="class-card">
+              <div class="l"><div class="radio"></div><div><div class="name">Premium Economy</div><div class="desc">Plus d'espace, repas amélioré</div></div></div>
+              <div class="surcharge">+180 €</div>
+            </div>
+            <div class="class-card active">
+              <div class="l"><div class="radio"></div><div><div class="name">Affaires</div><div class="desc">Siège inclinable, lounge</div></div></div>
+              <div class="surcharge">+1 760 €</div>
+            </div>
+            <div class="class-card">
+              <div class="l"><div class="radio"></div><div><div class="name">First</div><div class="desc">Suite privée, service dédié</div></div></div>
+              <div class="surcharge">+4 200 €</div>
+            </div>
+          </div>
+
+          <div class="btn-primary">Rechercher les vols</div>
+        </div>
+      </div>
+      <div class="caption">Recherche</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="phone-header">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <div class="nav-row"><i class="fa-solid fa-arrow-left"></i>Vols disponibles</div>
+          <div class="route-row">
+            <div class="route-pt"><div class="code">CDG</div><div class="city">Paris</div></div>
+            <div class="route-mid"><div class="route-line"><i class="fa-solid fa-plane"></i></div></div>
+            <div class="route-pt"><div class="code">NRT</div><div class="city">Tokyo</div></div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="pill-row">
+            <div class="pill"><i class="fa-solid fa-sliders"></i>Filtrer</div>
+            <div class="pill"><i class="fa-solid fa-arrow-down-wide-short"></i>Le plus rapide</div>
+          </div>
+          <div class="flights-count">3 vols disponibles</div>
+
+          <div class="flight-card">
+            <span class="badge">VOL DIRECT • RECOMMANDÉ</span>
+            <div class="top">
+              <div><div class="time">08:30 → 11:15</div><div class="cities">Paris (CDG) → Tokyo (NRT)</div></div>
+              <div><div class="price">690 €</div><div class="sub">TTC / passager</div></div>
+            </div>
+            <div class="bottom"><span class="tag"><i class="fa-solid fa-wifi"></i> Wi-Fi à bord</span><span class="choose">Choisir</span></div>
+          </div>
+
+          <div class="flight-card">
+            <span class="badge" style="background:#F1F5F9;color:#334155;">BUSINESS FLEX</span>
+            <div class="top">
+              <div><div class="time">13:45 → 16:30</div><div class="cities">Paris (CDG) → Tokyo (NRT)</div></div>
+              <div><div class="price" style="color:#0F172A;">2 450 €</div><div class="sub">Siège Flat-Bed</div></div>
+            </div>
+            <div class="bottom"><span class="tag"><i class="fa-solid fa-martini-glass"></i> Accès lounge</span><span class="choose">Choisir</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Vols disponibles</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="phone-header" style="padding-bottom:14px;">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <div class="nav-row"><i class="fa-solid fa-arrow-left"></i>Choix du siège</div>
+          <div class="seat-summary">
+            <div class="route">CDG <span class="muted">→</span> NRT <span class="muted">· AF274</span></div>
+            <div class="class-tag">Affaires</div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="legend">
+            <div class="item"><div class="dot avail"></div>Libre</div>
+            <div class="item"><div class="dot premium"></div>Premium</div>
+            <div class="item"><div class="dot selected"></div>Sélectionné</div>
+            <div class="item"><div class="dot taken"></div>Occupé</div>
+          </div>
+
+          <div class="cabin-label">Cabine Affaires</div>
+          <div class="seat-grid">
+            <div class="seat-row">
+              <div class="row-num">12</div>
+              <div class="seat premium">A</div><div class="seat taken">B</div>
+              <div class="gap"></div>
+              <div class="seat selected">D</div><div class="seat premium">E</div>
+            </div>
+            <div class="seat-row">
+              <div class="row-num">13</div>
+              <div class="seat">A</div><div class="seat">B</div>
+              <div class="gap"></div>
+              <div class="seat taken">D</div><div class="seat">E</div>
+            </div>
+          </div>
+
+          <div class="cabin-label">Économique</div>
+          <div class="seat-grid">
+            <div class="seat-row">
+              <div class="row-num">24</div>
+              <div class="seat">A</div><div class="seat">B</div><div class="seat taken">C</div>
+              <div class="gap"></div>
+              <div class="seat">D</div><div class="seat">E</div><div class="seat">F</div>
+            </div>
+            <div class="seat-row">
+              <div class="row-num">25</div>
+              <div class="seat taken">A</div><div class="seat">B</div><div class="seat">C</div>
+              <div class="gap"></div>
+              <div class="seat">D</div><div class="seat taken">E</div><div class="seat">F</div>
+            </div>
+          </div>
+
+          <div class="seat-footer">
+            <div class="info"><div class="lbl">Siège choisi</div><div class="val">14D</div></div>
+            <div class="price">+45 €</div>
+          </div>
+          <div class="btn-primary">Confirmer le siège</div>
+        </div>
+      </div>
+      <div class="caption">Plan de cabine</div>
+    </div>
+
+  </div>
+
+  <div class="group-title">3 · Voyage et embarquement</div>
+  <div class="stage">
+
+    <div>
+      <div class="phone">
+        <div class="phone-header" style="padding-bottom:16px;">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <div class="nav-row"><i class="fa-solid fa-arrow-left"></i>Carte d'embarquement</div>
+        </div>
+        <div class="phone-body" style="padding:16px;">
+          <div class="ticket">
+            <div class="ticket-top">
+              <div class="ticket-date-row"><span>Lun 12 Oct.</span><span>10:20</span></div>
+              <div class="ticket-route">
+                <div><div class="code">CDG</div><div class="city">Paris</div></div>
+                <div class="ticket-mid"><div class="dur">11h 50 · Direct</div></div>
+                <div style="text-align:right;"><div class="code">NRT</div><div class="city">Tokyo</div></div>
+              </div>
+            </div>
+            <div class="plane-plate"><i class="fa-solid fa-plane"></i></div>
+            <div class="airline-lockup">AURA AIR</div>
+            <div class="ticket-grid">
+              <div><div class="lbl">Vol</div><div class="val">AF274</div></div>
+              <div><div class="lbl">Embarquement</div><div class="val">09:50</div></div>
+              <div><div class="lbl">Départ</div><div class="val">10:20</div></div>
+              <div><div class="lbl">Porte</div><div class="val">K43</div></div>
+              <div><div class="lbl">Siège</div><div class="val">14A</div></div>
+              <div><div class="lbl">Arrivée</div><div class="val">09:15</div></div>
+              <div><div class="lbl">Classe</div><div class="val">Affaires</div></div>
+              <div style="grid-column: span 2;"><div class="lbl">Passager</div><div class="val">Marc Dupont</div></div>
+            </div>
+            <div class="barcode"></div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Carte d'embarquement</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="phone-header" style="padding-bottom:22px;">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <i class="fa-solid fa-suitcase-rolling bag-plane"></i>
+          <div class="bag-hero-title">Suivi de vos bagages</div>
+          <div class="bag-hero-sub">Vol AF274 · CDG → NRT</div>
+        </div>
+        <div class="phone-body">
+          <div class="bag-card">
+            <div class="top-row">
+              <span class="tag-id"><i class="fa-solid fa-tag" style="margin-right:5px;"></i>N° AA48213FR</span>
+              <span class="status-ok">En vol</span>
+            </div>
+            <div class="weight-row"><i class="fa-solid fa-weight-hanging"></i> 22,4 kg · Bagage en soute</div>
+          </div>
+
+          <div class="acc-section-lbl" style="margin-top:2px;">Historique</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-marker-col"><div class="tl-dot done"><i class="fa-solid fa-check"></i></div><div class="tl-line done"></div></div>
+              <div class="tl-content"><div class="t">Enregistré</div><div class="s">Comptoir Aura Air, Terminal 2E</div><div class="time">08:05</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-marker-col"><div class="tl-dot done"><i class="fa-solid fa-check"></i></div><div class="tl-line done"></div></div>
+              <div class="tl-content"><div class="t">Chargé en soute</div><div class="s">Vol AF274 · Paris CDG</div><div class="time">09:55</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-marker-col"><div class="tl-dot current"><i class="fa-solid fa-plane"></i></div><div class="tl-line"></div></div>
+              <div class="tl-content"><div class="t">En transit</div><div class="s">Dernière position : au-dessus de la Russie</div><div class="time">En cours</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-marker-col"><div class="tl-dot pending"><i class="fa-solid fa-circle-check"></i></div></div>
+              <div class="tl-content"><div class="t">Disponible au tapis</div><div class="s">Aéroport de Tokyo Narita</div></div>
+            </div>
+          </div>
+
+          <div class="acc-section-lbl">Notifications</div>
+          <div class="notif-row">
+            <div class="l"><i class="fa-solid fa-bell"></i><div><div class="t">Alertes bagages</div><div class="s">Chargement, transit, arrivée</div></div></div>
+            <div class="toggle"></div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Bagages</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="acc-header">
+          <div class="dotmap"></div>
+          <div class="status-row">
+            <span>9:41</span>
+            <div class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div>
+          </div>
+          <div class="acc-top-row"><span class="ttl">Mon compte</span><i class="fa-solid fa-gear settings"></i></div>
+          <div class="acc-profile">
+            <div class="acc-avatar">MD</div>
+            <div><div class="nm">Marc Dupont</div><div class="em">marc.dupont@mail.com</div></div>
+          </div>
+        </div>
+
+        <div class="loyalty-card">
+          <div class="top-row">
+            <span class="tier">Statut Gold</span>
+            <i class="fa-solid fa-chevron-right" style="color:#CBD5E1;font-size:12px;"></i>
+          </div>
+          <div class="miles-val">24 350 miles</div>
+          <div class="miles-lbl">Programme de fidélité Aura Club</div>
+          <div class="loyalty-bar-track"><div class="loyalty-bar-fill"></div></div>
+          <div class="next">3 150 miles avant le statut Platine</div>
+        </div>
+
+        <div class="acc-body">
+          <div class="acc-section-lbl" style="margin-top:0;">Voyage</div>
+          <div class="acc-list">
+            <div class="acc-list-item"><i class="fa-solid fa-file-lines ic"></i><div class="txt"><div class="t">Documents de voyage</div><div class="s">Passeport, visas</div></div><i class="fa-solid fa-chevron-right chev"></i></div>
+            <div class="acc-list-item"><i class="fa-solid fa-chair ic"></i><div class="txt"><div class="t">Préférences de siège</div><div class="s">Couloir, cabine avant</div></div><i class="fa-solid fa-chevron-right chev"></i></div>
+          </div>
+
+          <div class="acc-section-lbl">Paiement</div>
+          <div class="acc-list">
+            <div class="acc-list-item"><i class="fa-regular fa-credit-card ic"></i><div class="txt"><div class="t">Cartes enregistrées</div><div class="s">Visa •••• 4821</div></div><i class="fa-solid fa-chevron-right chev"></i></div>
+          </div>
+
+          <div class="acc-section-lbl">Application</div>
+          <div class="acc-list">
+            <div class="acc-list-item"><i class="fa-solid fa-sliders ic"></i><div class="txt"><div class="t">Paramètres</div><div class="s">Langue, notifications</div></div><i class="fa-solid fa-chevron-right chev"></i></div>
+            <div class="acc-list-item"><i class="fa-solid fa-circle-question ic"></i><div class="txt"><div class="t">Aide et support</div></div><i class="fa-solid fa-chevron-right chev"></i></div>
+            <div class="acc-list-item"><i class="fa-solid fa-arrow-right-from-bracket ic" style="color:#EF4444;background:#FEF2F2;"></i><div class="txt"><div class="t" style="color:#EF4444;">Déconnexion</div></div></div>
+          </div>
+
+          <div class="bottom-nav">
+            <div><i class="fa-solid fa-house"></i>Accueil</div>
+            <div><i class="fa-solid fa-magnifying-glass"></i>Recherche</div>
+            <div><i class="fa-solid fa-ticket"></i>Mes voyages</div>
+            <div><i class="fa-solid fa-suitcase-rolling"></i>Bagages</div>
+            <div class="active"><i class="fa-regular fa-user"></i>Compte</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Compte</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
